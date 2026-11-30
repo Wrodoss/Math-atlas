@@ -17,9 +17,9 @@ const $=id=>document.getElementById(id);
 const cnt=c=>A.filter(f=>f.c===c).length;
 function card(f){
   const fav=Fav.has(f.id);
-  return `<article class="card" id="${f.id}"><header><h3>${f.n}<span class="badge ${f.l}">${LV[f.l]}</span>${f.k?'<span class="badge r" title="Kluczowy wzór">★ ważny</span>':''}</h3>
+  return `<article class="card" data-c="${f.c}" id="${f.id}"><header><h3>${f.n}<span class="badge ${f.l}">${LV[f.l]}</span>${f.k?'<span class="badge r" title="Kluczowy wzór">★ ważny</span>':''}</h3>
   <div class="act"><button class="fav ${fav?'on':''}" data-fav="${f.id}" aria-label="Ulubione">★</button><button data-copy="${f.id}">Kopiuj</button></div></header>
-  <div class="formula">$$${f.t}$$</div>
+  <div class="formula">$$${f.t}$$</div>${f.m?`<p class="mem">💡 ${f.m}</p>`:''}
   <details data-id="${f.id}"><summary>Wyjaśnienie i przykład</summary><div>
   <h4>Symbole</h4><ul>${f.sym.map(s=>`<li>${s}</li>`).join('')}</ul>
   <h4>Skąd to się bierze</h4><p>${f.why}</p>
@@ -29,16 +29,16 @@ function card(f){
 }
 function math(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}
 function render(){
-  const res=filterAtlas(A,S),home=!S.q&&!S.cat&&!S.fav;
+  const home=!S.q&&!S.cat&&!S.fav,res=filterAtlas(A,S).filter(f=>!home||f.k);
   $('stats').textContent=`${A.length} wzorów z wyjaśnieniem · ${A.filter(f=>f.l==='r').length} na poziomie rozszerzonym`;
-  $('tiles').innerHTML=CATS.map(([id,n,d])=>`<button class="tile ${S.cat===id?'on':''}" data-cat="${id}"><b>${n}</b><span>${cnt(id)||'wkrótce'} · ${d}</span></button>`).join('');
+  $('tiles').innerHTML=CATS.map(([id,n,d])=>`<button class="tile ${S.cat===id?'on':''}" data-c="${id}" data-cat="${id}"><b>${n}</b><span>${cnt(id)||'wkrótce'} · ${d}</span></button>`).join('');
   $('levels').innerHTML=[['','Wszystkie'],['p','Podstawowy'],['r','Rozszerzony']].map(([v,n])=>`<button class="chip ${S.lvl===v?'on':''}" data-lvl="${v}">${n}</button>`).join('');
   $('favBtn').classList.toggle('on',S.fav);$('favN').textContent=Fav.ids.size;
   const rec=Store.get('atlas.recent',[]).map(id=>A.find(f=>f.id===id)).filter(Boolean);
   $('recentBox').hidden=!(home&&rec.length);
   $('recent').innerHTML=rec.map(f=>`<button class="chip" data-go="${f.id}">${f.n}</button>`).join('');
   const c=CATS.find(x=>x[0]===S.cat);
-  $('viewHead').innerHTML=c?`<h2>${c[1]}</h2><p class="sub">${c[2]}</p>`:S.fav?'<h2>Ulubione</h2>':home?'<h2>Wszystkie wzory</h2>':`<h2>Wyniki: ${res.length}</h2>`;
+  $('viewHead').innerHTML=c?`<h2>${c[1]}</h2><p class="sub">${c[2]}</p>`:S.fav?'<h2>Ulubione</h2>':home?'<h2>Najważniejsze wzory</h2><p class="sub">Wybierz dział powyżej albo użyj wyszukiwarki.</p>':`<h2>Wyniki: ${res.length}</h2>`;
   $('list').innerHTML=res.length?res.map(card).join(''):`<p class="empty">${c&&!cnt(S.cat)?'Ten dział jest w przygotowaniu.':S.fav?'Nie masz jeszcze ulubionych. Kliknij ★ przy wzorze.':'Brak wyników. Spróbuj innego słowa.'}</p>`;
   math($('list'));
 }
