@@ -1,0 +1,20 @@
+(window.ATLAS=window.ATLAS||[]).push(
+{id:'seq-an',c:'seq',s:'Ciąg arytmetyczny',n:'n-ty wyraz ciągu arytmetycznego',t:String.raw`a_n=a_1+(n-1)r`,l:'p',k:1,kw:'ciag arytmetyczny wyraz roznica',
+sym:[String.raw`\(a_1\) – pierwszy wyraz`,String.raw`\(r\) – różnica ciągu (\(a_{n+1}-a_n=r\))`,String.raw`\(n\) – numer wyrazu (liczba naturalna dodatnia)`],
+why:String.raw`Każdy kolejny wyraz powstaje przez dodanie \(r\). Od \(a_1\) do \(a_n\) robimy \(n-1\) kroków, więc dodajemy \((n-1)\) razy \(r\).`,
+when:'Gdy znasz pierwszy wyraz i różnicę, a szukasz dowolnego wyrazu (lub odwrotnie).',
+ex:[String.raw`Dla \(a_1=4,\ r=3\) oblicz \(a_{10}\).`,[String.raw`\(a_{10}=4+(10-1)\cdot3\)`,String.raw`\(=4+27=31\)`]],
+err:String.raw`Mnożenie przez \(n\) zamiast \(n-1\). Pierwszy wyraz to \(a_1\), a nie \(a_0\).`},
+{id:'seq-sn',c:'seq',s:'Ciąg arytmetyczny',n:'Suma n początkowych wyrazów ciągu arytmetycznego',t:String.raw`S_n=\frac{a_1+a_n}{2}\cdot n=\frac{2a_1+(n-1)r}{2}\cdot n`,l:'p',k:1,kw:'suma ciag arytmetyczny gauss',
+sym:[String.raw`\(S_n=a_1+a_2+\dots+a_n\)`,String.raw`\(a_1,\ a_n,\ r,\ n\) – jak w poprzednim wzorze`],
+why:String.raw`Zapisz sumę dwa razy: od początku i od końca. Każda para (pierwszy z ostatnim, drugi z przedostatnim…) daje tę samą liczbę \(a_1+a_n\). Par jest \(n\), więc \(2S_n=n(a_1+a_n)\).`,
+when:String.raw`Gdy sumujesz kolejne wyrazy o stałej różnicy, np. \(1+2+\dots+100\).`,
+ex:[String.raw`Dla \(a_1=4,\ r=3\) oblicz \(S_{10}\).`,[String.raw`Wiemy, że \(a_{10}=31\)`,String.raw`\(S_{10}=\tfrac{4+31}{2}\cdot10=175\)`]],
+err:String.raw`Dzielenie przez \(2\) tylko jednego składnika albo użycie \(a_n\) zamiast \(a_1+a_n\).`},
+{id:'seq-geo-sn',c:'seq',s:'Ciąg geometryczny',n:'Suma n początkowych wyrazów ciągu geometrycznego',t:String.raw`S_n=a_1\cdot\frac{1-q^n}{1-q}\ \ (q\neq1),\qquad S_n=n\,a_1\ \ (q=1)`,l:'p',k:1,kw:'suma ciag geometryczny iloraz',
+sym:[String.raw`\(a_1\) – pierwszy wyraz`,String.raw`\(q\) – iloraz (\(a_{n+1}=a_n\cdot q\)), \(a_n=a_1q^{n-1}\)`],
+why:String.raw`\(S_n=a_1+a_1q+\dots+a_1q^{n-1}\). Pomnóż przez \(q\) i odejmij: \(S_n-qS_n=a_1-a_1q^n\). Po wyłączeniu \(S_n\) i dzieleniu przez \(1-q\) dostajemy wzór (stąd \(q\neq1\)).`,
+when:'Gdy kolejne wyrazy mają stały iloraz, np. wzrost procentowy lub podwajanie.',
+ex:[String.raw`Oblicz \(1+2+4+\dots+2^9\).`,[String.raw`\(a_1=1,\ q=2,\ n=10\)`,String.raw`\(S_{10}=\tfrac{1-2^{10}}{1-2}=\tfrac{-1023}{-1}=1023\)`]],
+err:String.raw`Dzielenie przez \(0\) dla \(q=1\) (wtedy wszystkie wyrazy są równe). Błąd w liczbie wyrazów: \(2^0\) do \(2^9\) to \(10\) wyrazów, nie \(9\).`}
+);
