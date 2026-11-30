@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematyczny Atlas – wzory maturalne</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="js/favorites.js"></script>
+<script defer src="data/algebra.js"></script>
+<script defer src="data/equations.js"></script>
+<script defer src="data/analytic.js"></script>
+<script defer src="data/sequences.js"></script>
+<script defer src="js/search.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" id="home">Atlas wzorów<small>matura z matematyki</small></a>
+  <div class="tools">
+    <button id="favBtn" class="chip">★ Ulubione <b id="favN">0</b></button>
+    <button id="printBtn" class="chip">Drukuj</button>
+    <button id="themeBtn" class="chip" aria-label="Zmień motyw">Motyw</button>
+  </div>
+</header>
+<main>
+  <section class="hero" id="hero">
+    <h1>Nie ucz się wzorów na pamięć. Zrozum, skąd się biorą.</h1>
+    <p id="stats"></p>
+  </section>
+  <div class="search"><input id="q" type="search" placeholder="Szukaj: delta, log, ciąg, x₁+x₂…" autocomplete="off"></div>
+  <div class="filters" id="levels"></div>
+  <nav class="tiles" id="tiles" aria-label="Działy"></nav>
+  <section id="recentBox" hidden><h2>Ostatnio przeglądane</h2><div id="recent" class="chips"></div></section>
+  <section id="viewHead"></section>
+  <section id="list" class="list"></section>
+</main>
+<button id="topBtn" aria-label="Wróć na górę" hidden>↑</button>
+</body>
+</html>
